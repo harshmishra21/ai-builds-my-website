@@ -253,4 +253,3 @@ resources/
 ## 12. Related Documentation
 
 - [DECISIONS.md](DECISIONS.md) — Architectural trade-offs, cut scope, and future roadmap.
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — 5-minute live presentation walkthrough covering both a clean flow and all edge cases.
