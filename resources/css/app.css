@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-scheme="light"] {
+    --ovs-ink: #10150d;
+    --ovs-ink2: #4b5546;
+    --ovs-paper: #f4f6f0;
+    --ovs-card: #ffffff;
+    --ovs-mist: #e6eff5;
+    --ovs-line: rgba(16, 21, 13, 0.12);
+    --ovs-bark: #3b3424;
+    --ovs-accent: #3d6a12;
+    --ovs-soft: #c4dc52;
+    --ovs-leaf2: #6f9a2a;
+    --ovs-forest: #0e1a10;
+    --ovs-hero-ink: #0f130c;
+}
+
+[data-scheme="dark"] {
+    --ovs-ink: #edf1e6;
+    --ovs-ink2: #a5b09d;
+    --ovs-paper: #0b110e;
+    --ovs-card: #121a16;
+    --ovs-mist: #131d2c;
+    --ovs-line: rgba(237, 241, 230, 0.13);
+    --ovs-bark: #8a7a5c;
+    --ovs-accent: #86b44a;
+    --ovs-soft: #c4dc52;
+    --ovs-leaf2: #5f8a3a;
+    --ovs-forest: #060c08;
+    --ovs-hero-ink: #f3f4ec;
+}
+
+@layer base {
+    html {
+        background-color: var(--ovs-paper);
+        color: var(--ovs-ink);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: var(--ovs-paper);
+        color: var(--ovs-ink);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ovs-accent);
+        outline-offset: 2px;
+    }
+}
+
+.ovs-serif {
+    font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+}
+
+.btn-accent {
+    background-color: var(--ovs-soft);
+    color: #10150d;
+    font-weight: 600;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+
+.btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 34px -10px var(--ovs-soft);
+}
+
+.btn-dark {
+    background-color: var(--ovs-ink);
+    color: var(--ovs-paper);
+    font-weight: 600;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+
+.btn-dark:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px -12px rgba(16, 21, 13, 0.45);
+}
+
+.card-surface {
+    background-color: var(--ovs-card);
+    border: 1px solid var(--ovs-line);
+    border-radius: 1.5rem;
+    color: var(--ovs-ink);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-surface:hover {
+    border-color: var(--ovs-accent);
+    box-shadow: 0 22px 44px -26px rgba(16, 21, 13, 0.22);
+}
+
+.glass-panel {
+    background: color-mix(in oklab, var(--ovs-card) 82%, transparent);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid var(--ovs-line);
+}
+
+/* Overstory Canopy & Sky Backdrop */
+.ovs-sky {
+    background: linear-gradient(180deg, #7ea9d6 0%, #bcd6ec 58%, #e6eff5 100%);
+}
+
+[data-scheme="dark"] .ovs-sky {
+    background: linear-gradient(180deg, #08102a 0%, #1d2c5a 58%, #2a3356 100%);
+}
+
+.ovs-sway-slow {
+    animation: ovsSway 11s ease-in-out infinite alternate;
+}
+
+.ovs-sway-rev {
+    animation: ovsSway 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ovsSway {
+    0% { transform: rotate(-0.5deg) scale(1.01); }
+    100% { transform: rotate(0.6deg) scale(1.02); }
+}
+
+.ovs-pulse-dot {
+    background: #4cbb3f;
+    box-shadow: 0 0 0 0 rgba(76, 187, 63, 0.6);
+    animation: ovsPulse 2.2s infinite;
+}
+
+@keyframes ovsPulse {
+    0% { box-shadow: 0 0 0 0 rgba(76, 187, 63, 0.55); }
+    70% { box-shadow: 0 0 0 9px rgba(76, 187, 63, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 187, 63, 0); }
+}
+
+/* Service row hover fill wipe */
+.ovs-svc-row {
+    position: relative;
+    border-top: 1px solid var(--ovs-line);
+    isolation: isolate;
+}
+
+.ovs-svc-row:last-child {
+    border-bottom: 1px solid var(--ovs-line);
+}
+
+.ovs-svc-row::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in oklab, var(--ovs-soft) 28%, transparent);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.ovs-svc-row:hover::after,
+.ovs-svc-row[data-open]::after {
+    transform: scaleY(1);
+}
+
+/* Featured plan spinning lime ring */
+.ovs-plan-ring {
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(from 0deg, transparent 0 70%, var(--ovs-soft) 85%, transparent 100%);
+    animation: ovsSpin 6s linear infinite;
+}
+
+@keyframes ovsSpin {
+    to { transform: rotate(1turn); }
+}
+
+/* Giant footer wordmark */
+.ovs-wordmark-letter {
+    background: linear-gradient(180deg, var(--ovs-soft), color-mix(in oklab, var(--ovs-soft) 35%, var(--ovs-forest)) 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ovs-wordmark-letter:hover {
+    transform: translateY(-6%);
+}
+
+.dropzone-dashed {
+    border: 2px dashed var(--ovs-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ovs-sway-slow, .ovs-sway-rev, .ovs-pulse-dot, .ovs-plan-ring { animation: none; }
+}
